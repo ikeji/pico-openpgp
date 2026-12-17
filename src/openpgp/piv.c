@@ -838,6 +838,9 @@ static int cmd_authenticate() {
     }
     if (a85.data) {
         if (algo == PIV_ALGO_ECCP256 || algo == PIV_ALGO_ECCP384) {
+            if (a85.len == 0 || a85.len > MBEDTLS_ECP_MAX_PT_LEN || a85.len > UINT8_MAX) {
+                return SW_DATA_INVALID();
+            }
             file_t *ef_key = search_by_fid(key_ref, NULL, SPECIFY_EF);
             if (!file_has_data(ef_key)) {
                 return SW_MEMORY_FAILURE();
